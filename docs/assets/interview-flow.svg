@@ -1,100 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="664" viewBox="0 0 1080 664" role="img" aria-labelledby="title desc">
-  <title id="title">一次模拟面试的七个节点</title>
-  <desc id="desc">分析 JD、匹配简历、规划题目后，依次练习基础知识、项目经历和系统设计。未作答即终止时直接结束，已有作答则继续低分巩固、综合评估和复习规划。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="782" viewBox="0 0 1080 782" role="img" aria-labelledby="title desc">
+  <title id="title">MirrorAgent 面试流程</title>
+  <desc id="desc">分析岗位、匹配简历和规划题目后，逐题面试。基础知识、项目经历、系统设计最多分别问 8、5、2 道主问题。未作答即退出时直接结束。正常完成或已有作答后退出时，继续低分巩固、综合评估和复习规划。</desc>
   <defs>
     <style>
-      text { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 19px; fill: #40536c }
-      .heading { font-size: 24px; font-weight: 700; fill: #122b49 }
-      .code { font-family: Consolas, "Liberation Mono", monospace; font-size: 18px; fill: #426182 }
-      .label { font-size: 17px; font-weight: 600; letter-spacing: 1px }
-      .blue { fill: #245bc5 }
-      .green { fill: #007365 }
-      .white { fill: #fff }
-      .light { fill: #c6dcf6 }
-      .box { fill: #fff; stroke: #c9d7e8; stroke-width: 1.5 }
-      .link { fill: none; stroke: #55708e; stroke-width: 2.5; marker-end: url(#arrow) }
-      .icon { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+      text { font: 21px "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #46545a }
+      .name { font-size: 24px; font-weight: 700; fill: #192629 }
+      .node { font: 18px Consolas, "Liberation Mono", monospace; fill: #526365 }
+      .num { font: bold 20px Consolas, "Liberation Mono", monospace; text-anchor: middle; fill: #006e61 }
+      .step { fill: white; stroke: #007769; stroke-width: 2 }
+      .line { fill: none; stroke: #007769; stroke-width: 2.2; marker-end: url(#tip) }
+      .note { font-size: 19px }
+      .accent { fill: #006e61; font-weight: 600 }
     </style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
-      <path d="M1 1 7 4 1 7Z" fill="#55708e"/>
+    <marker id="tip" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 1 6 4 0 7Z" fill="#007769"/>
     </marker>
   </defs>
-  <rect width="1080" height="664" rx="22" fill="#f3f7fc"/>
-  <g transform="translate(28 26)">
-    <rect width="308" height="112" rx="12" class="box"/>
-    <text x="20" y="39" class="heading blue">01</text>
-    <text x="70" y="39" class="heading">分析岗位</text>
-    <text x="20" y="72">提取技能要求与考察重点</text>
-    <text x="20" y="97" class="code">jd_analysis</text>
-  </g>
-  <g transform="translate(386 26)">
-    <rect width="308" height="112" rx="12" class="box"/>
-    <text x="20" y="39" class="heading blue">02</text>
-    <text x="70" y="39" class="heading">匹配简历</text>
-    <text x="20" y="72">对照项目经历，找出差距</text>
-    <text x="20" y="97" class="code">resume_match</text>
-  </g>
-  <g transform="translate(744 26)">
-    <rect width="308" height="112" rx="12" class="box"/>
-    <text x="20" y="39" class="heading blue">03</text>
-    <text x="70" y="39" class="heading">规划题目</text>
-    <text x="20" y="72">结合历史薄弱点与个人题库</text>
-    <text x="20" y="97" class="code">question_plan</text>
-  </g>
-  <path class="link" d="M336 82H383"/>
-  <path class="link" d="M694 82H741"/>
-  <path class="link" d="M898 138V176"/>
 
-  <rect x="28" y="179" width="1024" height="238" rx="14" fill="#132e50"/>
-  <text x="48" y="220" class="heading light">04</text>
-  <text x="98" y="220" class="heading white">逐题面试</text>
-  <text x="220" y="219" class="code light">interview</text>
-  <text x="1026" y="219" text-anchor="end" class="light">各阶段从中等难度开始，题量为主问题上限</text>
-  <g transform="translate(52 246)">
-    <rect width="512" height="55" rx="7" fill="#c6dcff"/>
-    <rect x="520" width="320" height="55" rx="7" fill="#cfcaff"/>
-    <rect x="848" width="128" height="55" rx="7" fill="#9aeadc"/>
-    <g text-anchor="middle">
-      <text x="256" y="35" class="heading">基础知识 · 8 题</text>
-      <text x="680" y="35" class="heading">项目经历 · 5 题</text>
-      <text x="912" y="34" style="font-size:17px;font-weight:700;fill:#132e50">系统设计 2 题</text>
-    </g>
-  </g>
-  <g class="white" text-anchor="middle">
-    <text x="119" y="352" class="white">取题</text>
-    <text x="303" y="352" class="white">等待作答</text>
-    <text x="510" y="352" class="white">主问题评分</text>
-    <text x="717" y="352" class="white">按需追问</text>
-    <text x="941" y="352" class="white">调整难度</text>
-  </g>
-  <path class="icon" color="#86e1dc" d="M168 345H232m-8-7 8 7-8 7M375 345H438m-8-7 8 7-8 7M582 345H645m-8-7 8 7-8 7M789 345H870m-8-7 8 7-8 7M941 367V376Q941 391 926 391H134Q119 391 119 376V369m-7 8 7-8 7 8"/>
+  <rect width="1080" height="782" fill="white"/>
+  <path d="M102 97H1048M102 179H1048M102 608H1048M102 690H1048" stroke="#d6dddd" stroke-width="1.5"/>
+  <circle cx="56" cy="56" r="22" class="step"/>
+  <text x="56" y="63" class="num">01</text>
+  <text x="102" y="53" class="name">分析岗位</text>
+  <text x="102" y="80" class="node">jd_analysis</text>
+  <text x="316" y="63">从 JD 中提取必备技能、经验要求和考察重点。</text>
+  <path d="M56 78V113" class="line"/>
 
-  <path class="link" d="M182 417V523"/>
-  <text x="204" y="478" class="green" style="font-weight:600">正常完成，或已有作答后终止</text>
-  <path d="M759 417V472" stroke="#8c5433" stroke-width="2.5" stroke-dasharray="6 5"/>
-  <circle cx="759" cy="472" r="5" fill="#8c5433"/>
-  <text x="780" y="478" style="fill:#8c5433">未作答即终止，不生成报告</text>
-  <g transform="translate(28 526)">
-    <rect width="308" height="112" rx="12" class="box"/>
-    <text x="20" y="39" class="heading green">05</text>
-    <text x="70" y="39" class="heading">低分巩固</text>
-    <text x="20" y="72">低于 60 分时展示已有参考答案</text>
-    <text x="20" y="97" class="code">weak_review</text>
+  <circle cx="56" cy="138" r="22" class="step"/>
+  <text x="56" y="145" class="num">02</text>
+  <text x="102" y="135" class="name">匹配简历</text>
+  <text x="102" y="162" class="node">resume_match</text>
+  <text x="316" y="145">对照岗位要求，找出技能差距和可追问的项目经历。</text>
+  <path d="M56 160V195" class="line"/>
+
+  <circle cx="56" cy="220" r="22" class="step"/>
+  <text x="56" y="227" class="num">03</text>
+  <text x="102" y="217" class="name">规划题目</text>
+  <text x="102" y="244" class="node">question_plan</text>
+  <text x="316" y="214">结合历史薄弱点规划出题方向。基础题优先检索个人题库，</text>
+  <text x="316" y="243">未命中时由模型补题。项目题和设计题由模型生成。</text>
+
+  <rect x="24" y="272" width="1032" height="182" rx="6" fill="#edf7f4" stroke="#a0c8bf" stroke-width="1.5"/>
+  <path d="M56 242V338" class="line"/>
+  <circle cx="56" cy="363" r="22" fill="#007769"/>
+  <text x="56" y="370" class="num" style="fill:white">04</text>
+  <text x="102" y="360" class="name accent">逐题面试</text>
+  <text x="102" y="387" class="node">interview</text>
+  <path d="M276 296V430" stroke="#a0c8bf" stroke-width="1.5"/>
+  <text x="316" y="315" class="note">主问题上限</text>
+  <text x="456" y="315" class="accent">基础知识 8 题</text>
+  <path d="M600 308H640" class="line"/>
+  <text x="660" y="315" class="accent">项目经历 5 题</text>
+  <path d="M804 308H844" class="line"/>
+  <text x="864" y="315" class="accent">系统设计 2 题</text>
+
+  <g text-anchor="middle">
+    <text x="347" y="378">取题</text>
+    <text x="484" y="378">作答</text>
+    <text x="620" y="378">评分</text>
+    <text x="776" y="378">按需追问</text>
+    <text x="962" y="378">调整难度</text>
+    <path d="M388 370H443" class="line"/>
+    <path d="M525 370H579" class="line"/>
+    <path d="M661 370H714" class="line"/>
+    <path d="M838 370H900" class="line"/>
+    <path d="M962 394V412Q962 422 952 422H705" fill="none" stroke="#007769" stroke-width="2.2"/>
+    <text x="654" y="429" class="note accent">下一题</text>
+    <path d="M603 422H357Q347 422 347 412V394" class="line"/>
   </g>
-  <g transform="translate(386 526)">
-    <rect width="308" height="112" rx="12" class="box"/>
-    <text x="20" y="39" class="heading green">06</text>
-    <text x="70" y="39" class="heading">综合评估</text>
-    <text x="20" y="72">根据本场问答生成报告</text>
-    <text x="20" y="97" class="code">evaluation</text>
-  </g>
-  <g transform="translate(744 526)">
-    <rect width="308" height="112" rx="12" class="box"/>
-    <text x="20" y="39" class="heading green">07</text>
-    <text x="70" y="39" class="heading">复习规划</text>
-    <text x="20" y="72">推送学习计划并保存本场记录</text>
-    <text x="20" y="97" class="code">review_plan</text>
-  </g>
-  <path class="link" d="M336 582H383"/>
-  <path class="link" d="M694 582H741"/>
+
+  <path d="M56 385V542" class="line"/>
+  <circle cx="56" cy="484" r="5" fill="#007769"/>
+  <path d="M63 484H1030" fill="none" stroke="#657477" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="1030" cy="484" r="5" fill="#657477"/>
+  <rect x="648" y="466" width="358" height="36" fill="white"/>
+  <text x="827" y="491" text-anchor="middle" class="note">未作答就退出，直接结束，不生成报告</text>
+  <text x="102" y="519" class="note accent">正常完成，或已有作答后退出</text>
+
+  <circle cx="56" cy="567" r="22" class="step"/>
+  <text x="56" y="574" class="num">05</text>
+  <text x="102" y="564" class="name">低分巩固</text>
+  <text x="102" y="591" class="node">weak_review</text>
+  <text x="316" y="574">主问题低于 60 分且有参考答案时，展示答案，无需再作答。</text>
+  <path d="M56 589V624" class="line"/>
+
+  <circle cx="56" cy="649" r="22" class="step"/>
+  <text x="56" y="656" class="num">06</text>
+  <text x="102" y="646" class="name">综合评估</text>
+  <text x="102" y="673" class="node">evaluation</text>
+  <text x="316" y="656">根据本场已完成的问答生成评估报告。</text>
+  <path d="M56 671V706" class="line"/>
+
+  <circle cx="56" cy="731" r="22" class="step"/>
+  <text x="56" y="738" class="num">07</text>
+  <text x="102" y="728" class="name">复习规划</text>
+  <text x="102" y="755" class="node">review_plan</text>
+  <text x="316" y="738">根据报告生成复习计划，保存面试记录与画像快照。</text>
 </svg>

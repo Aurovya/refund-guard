@@ -1,79 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="702" viewBox="0 0 1080 702" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="654" viewBox="0 0 1080 654" role="img" aria-labelledby="title desc">
   <title id="title">MirrorAgent 系统架构</title>
-  <desc id="desc">React 客户端通过 REST 访问业务接口，通过 WebSocket 进行面试、导入题库和对话。Spring Boot 内运行面试图、会话队列和 BM25 索引，外部依赖包括 MySQL、Redis、Milvus 和 DashScope。</desc>
+  <desc id="desc">React 客户端通过 REST 访问业务接口，通过 WebSocket 收发面试、题库和对话消息。面试编排、答题队列和 BM25 索引位于同一个 Spring Boot 进程。后端使用 MySQL、Redis、Milvus 和 DashScope。</desc>
   <defs>
     <style>
-      text { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 19px; fill: #40536c }
-      .heading { font-size: 24px; font-weight: 700; fill: #122b49 }
-      .code { font-family: Consolas, "Liberation Mono", monospace; font-size: 18px; fill: #426182 }
-      .label { font-size: 17px; font-weight: 600; letter-spacing: 1px }
-      .blue { fill: #245bc5 }
-      .green { fill: #007365 }
-      .white { fill: #fff }
-      .light { fill: #c6dcf6 }
-      .box { fill: #fff; stroke: #c9d7e8; stroke-width: 1.5 }
-      .link { fill: none; stroke: #55708e; stroke-width: 2.5; marker-end: url(#arrow) }
-      .icon { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+      text { font: 20px "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #46545a }
+      .name { font-size: 24px; font-weight: 700; fill: #192629 }
+      .accent { fill: #006e61; font-weight: 600 }
+      .mono { font: 20px Consolas, "Liberation Mono", monospace; fill: #006e61 }
+      .box { fill: white; stroke: #a2afb0; stroke-width: 1.5 }
+      .line { fill: none; stroke: #657477; stroke-width: 2 }
+      .arrow { marker-end: url(#tip) }
+      .channel { fill: none; stroke: #007769; stroke-width: 2.2; marker-start: url(#port); marker-end: url(#port) }
+      .icon { fill: none; stroke: #006e61; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
     </style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
-      <path d="M1 1 7 4 1 7Z" fill="#55708e"/>
+    <marker id="port" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse">
+      <path d="M0 1 6 4 0 7Z" fill="#007769"/>
+    </marker>
+    <marker id="tip" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 1 6 4 0 7Z" fill="#657477"/>
     </marker>
   </defs>
-  <rect width="1080" height="702" rx="22" fill="#f3f7fc"/>
-  <rect x="28" y="26" width="1024" height="88" rx="14" fill="#132e50"/>
-  <g transform="translate(56 51)" class="icon" color="#86e1dc">
-    <rect width="48" height="36" rx="5"/>
-    <path d="M0 11H48M7 6H9M15 6H17M11 28V19L18 25 25 19V28M33 28H38"/>
+
+  <rect width="1080" height="654" fill="white"/>
+  <rect x="24" y="20" width="1032" height="72" rx="6" class="box"/>
+  <g transform="translate(49 41)" class="icon">
+    <rect width="38" height="30" rx="3"/>
+    <path d="M0 9H38M6 5H7M12 5H13M10 23V16L16 21 22 16V23M27 23H30"/>
   </g>
-  <text x="126" y="65" class="heading white">MirrorAgent Web</text>
-  <text x="126" y="92" class="light">React 19 · TypeScript · Zustand</text>
-  <text x="1022" y="79" text-anchor="end" class="white">模拟面试　/　历史会话　/　学习统计　/　今日复习</text>
+  <text x="104" y="64" class="name">MirrorAgent Web</text>
+  <text x="1030" y="63" text-anchor="end">React 19　·　TypeScript　·　Zustand</text>
 
-  <path class="link" d="M203 117V177"/>
-  <text x="221" y="154" class="code">REST /api</text>
-  <path class="link" marker-start="url(#arrow)" d="M703 117V177"/>
-  <text x="721" y="154" class="code">WebSocket /ws</text>
+  <rect x="24" y="160" width="1032" height="324" rx="7" fill="#f6f8f8" stroke="#92a2a3" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <rect x="732" y="142" width="306" height="36" fill="white"/>
+  <text x="885" y="167" text-anchor="middle" class="name">Spring Boot 3.4 · Java 21</text>
+  <path d="M182 94V190" class="channel"/>
+  <path d="M670 94V190" class="channel"/>
+  <text x="202" y="133" class="mono">REST /api</text>
+  <text x="690" y="133" class="mono">WebSocket /ws</text>
 
-  <rect x="28" y="180" width="1024" height="330" rx="16" class="box"/>
-  <text x="54" y="218" class="heading">Spring Boot 3.4</text>
-  <text x="1026" y="217" text-anchor="end" class="code">Java 21 · :9090</text>
-  <rect x="52" y="240" width="302" height="246" rx="10" fill="#eff4fa"/>
-  <text x="76" y="279" class="heading">业务接口</text>
-  <text x="76" y="309" class="code">REST Controllers</text>
-  <path d="M76 330H330" stroke="#c5d5e7"/>
-  <text x="76" y="367">注册登录与 JWT 认证</text>
-  <text x="76" y="403">历史记录与画像查询</text>
-  <text x="76" y="439">复习调度、用量与订单</text>
+  <rect x="48" y="192" width="268" height="268" rx="5" class="box"/>
+  <text x="72" y="232" class="name">业务接口</text>
+  <path d="M72 255H292" stroke="#ced6d6" stroke-width="1.5"/>
+  <text x="72" y="298">注册、登录与 JWT 认证</text>
+  <text x="72" y="338">面试记录与用户画像</text>
+  <text x="72" y="378">复习任务与自评</text>
+  <text x="72" y="418">模型用量与订单</text>
 
-  <rect x="378" y="240" width="650" height="76" rx="10" fill="#e7efff"/>
-  <text x="400" y="286" class="heading blue">WebSocketHandler</text>
-  <text x="1006" y="285" text-anchor="end" class="blue">认证帧 · 消息分发 · 每场独立答题队列</text>
-  <path class="link" d="M543 316V349"/>
-  <path class="link" d="M878 316V349"/>
-  <rect x="378" y="352" width="330" height="134" rx="10" fill="#e7efff"/>
-  <text x="400" y="388" class="heading blue">面试编排</text>
-  <text x="400" y="424">StateGraph · 七个节点</text>
-  <text x="400" y="457">分阶段取题、评分与追问</text>
-  <rect x="728" y="352" width="300" height="134" rx="10" fill="#e2f5f0"/>
-  <text x="750" y="388" class="heading green">题库与对话</text>
-  <text x="750" y="424">文件解析 · BM25 内存索引</text>
-  <text x="750" y="457">技能路由、对话与匹配自检</text>
+  <rect x="340" y="192" width="692" height="72" rx="5" fill="#edf7f4" stroke="#007769" stroke-width="1.7"/>
+  <text x="362" y="236" class="name accent">WebSocketHandler</text>
+  <text x="1010" y="235" text-anchor="end">身份校验、消息分发、每场独立答题队列</text>
+  <path d="M450 265V307" class="line arrow"/>
+  <path d="M686 265V307" class="line arrow"/>
+  <path d="M922 265V307" class="line arrow"/>
 
-  <path d="M540 510V536M156 536H924" fill="none" stroke="#55708e" stroke-width="2.5"/>
-  <path class="link" d="M156 536V564"/>
-  <path class="link" d="M412 536V564"/>
-  <path class="link" d="M668 536V564"/>
-  <path class="link" d="M924 536V564"/>
-  <rect x="28" y="567" width="1024" height="108" rx="14" class="box"/>
-  <path d="M284 587V655M540 587V655M796 587V655" stroke="#c9d7e8" stroke-width="1.5"/>
   <g text-anchor="middle">
-    <text x="156" y="611" class="heading">MySQL</text>
-    <text x="156" y="647">报告、画像与复习项</text>
-    <text x="412" y="611" class="heading">Redis</text>
-    <text x="412" y="647">画像缓存与每日额度</text>
-    <text x="668" y="611" class="heading">Milvus</text>
-    <text x="668" y="647">按用户检索题目向量</text>
-    <text x="924" y="611" class="heading">DashScope</text>
-    <text x="924" y="647">生成、向量化与重排</text>
+    <rect x="340" y="309" width="220" height="151" rx="5" class="box"/>
+    <text x="450" y="350" class="name">面试编排</text>
+    <text x="450" y="392">StateGraph</text>
+    <text x="450" y="427">选题、评分与追问</text>
+    <rect x="576" y="309" width="220" height="151" rx="5" class="box"/>
+    <text x="686" y="350" class="name">题库导入与检索</text>
+    <text x="686" y="392">BM25 + 向量检索</text>
+    <text x="686" y="427">去重与重排</text>
+    <rect x="812" y="309" width="220" height="151" rx="5" class="box"/>
+    <text x="922" y="350" class="name">对话与匹配</text>
+    <text x="922" y="392">技能路由与对话</text>
+    <text x="922" y="427">简历匹配自检</text>
+  </g>
+
+  <path class="line" d="M540 484V510M144 510H936"/>
+  <path class="line arrow" d="M144 510V536"/>
+  <path class="line arrow" d="M408 510V536"/>
+  <path class="line arrow" d="M672 510V536"/>
+  <path class="line arrow" d="M936 510V536"/>
+  <g text-anchor="middle">
+    <rect x="24" y="538" width="240" height="96" rx="5" class="box"/>
+    <text x="144" y="577" class="name">MySQL</text>
+    <text x="144" y="612">报告、画像与复习项</text>
+    <rect x="288" y="538" width="240" height="96" rx="5" class="box"/>
+    <text x="408" y="577" class="name">Redis</text>
+    <text x="408" y="612">画像缓存与每日额度</text>
+    <rect x="552" y="538" width="240" height="96" rx="5" class="box"/>
+    <text x="672" y="577" class="name">Milvus</text>
+    <text x="672" y="612">按用户检索题目向量</text>
+    <rect x="816" y="538" width="240" height="96" rx="5" class="box"/>
+    <text x="936" y="577" class="name">DashScope</text>
+    <text x="936" y="612">生成、向量化与重排</text>
   </g>
 </svg>
