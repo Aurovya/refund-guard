@@ -1,65 +1,104 @@
 <div align="center">
   <img src="docs/assets/mirror-agent-icon.svg" width="88" alt="MirrorAgent" />
-  <h1>MirrorAgent</h1>
-  <p><strong>用目标岗位和自己的项目经历，练一场技术面试。</strong></p>
-  <p>对照 JD 找出简历缺口，逐题练习和追问，再按薄弱点安排复习。</p>
+  <h1>MirrorAgent · 可控型 AI 售后与退款处理平台</h1>
+  <p><strong>面向中小独立站与在线商城的 AI 售后助手：能真办事、守规矩、防乱赔。</strong></p>
+  <p>自动查订单、核政策、办小额合规退款；遇大额或异常自动拦截转人工一键审批。</p>
   <p>
-    <a href="#快速开始">快速开始</a> ·
-    <a href="#试一场面试">试一场面试</a> ·
-    <a href="#系统架构">系统架构</a> ·
-    <a href="docs/ARCHITECTURE.md">实现细节</a> ·
-    <a href="docs/DEPLOYMENT.md">部署指南</a>
+    <a href="#解决什么问题">解决什么问题</a> ·
+    <a href="#一笔售后如何跑完">一笔售后如何跑完</a> ·
+    <a href="#核心业务能力">核心业务能力</a> ·
+    <a href="#项目进度">项目进度</a> ·
+    <a href="#快速开始">快速开始</a>
   </p>
 </div>
 
-## 面试流程
+## 解决什么问题
 
-假设你在简历里写了「用 Redis 缓存商品详情」。面试官可能先问缓存击穿的成因，再追问你在项目里如何处理热点商品过期，最后请你设计大促期间的降级方案。MirrorAgent 把这三类问题分阶段安排，逐题给出得分、答到的要点和遗漏项。
+对于没有大平台官方客服工具兜底的中小独立站、小程序商城和在线服务商家来说，日常售后一直卡在三个麻烦里：
 
-![面试流程：岗位分析、简历匹配、出题规划、逐题面试、低分巩固、综合评估和复习规划](docs/assets/interview-flow.svg)
+1. **老式自动客服只会甩链接，办不了实事**：顾客问“拆封了能不能退”“物流卡三天了帮我查一下”，机器人只会发一页帮助文档，顾客越聊越生气，最后全在刷“转人工”。
+2. **全靠真人客服太贵、忙不过来**：夜间、周末和大促期间回复一慢，差评和投诉立刻上来。
+3. **直接让普通 AI 随便退款，老板根本不敢**：大模型容易记错或瞎编店铺规矩，甚至可能被顾客忽悠两句就退掉大额订单，出一次错就是真金白银的损失。
 
-- **题目从哪里来？** 基础题优先查个人题库，没找到候选题时由模型补题。项目经历和系统设计题由模型结合岗位分析与简历匹配结果生成。题目下方会标明来源。
-- **下一题怎么选？** 每个阶段从中等难度开始，连续两道主问题都达到 70 分就提高目标难度，连续两道都低于 70 分就降低难度。三个阶段最多问 8、5、2 道主问题，追问另计。
-- **上次答错的还会再问吗？** 系统从近期薄弱点中筛选与新岗位相关的技能，提供给出题规划器。换一个岗位，参与规划的薄弱点也会变。
+**MirrorAgent** 要解决的正是这件事：**让 AI 接手 70%–80% 重复琐碎的查单和标准售后，同时把钱袋子和底线牢牢锁在商家自己的规矩里。**
+
+---
+
+## 一笔售后如何跑完
+
+假设一家卖数码配件的小商城配置了规矩：**单笔 ¥200 以内且符合 7 天售后条件可自动退；超过 ¥200 或超期的单子必须人工点同意。**
+
+1. **商家先定好规矩**
+   商家在后台上传自家的《退换货与售后政策》，并设好底线门槛（自动退款上限、售后期限制、哪些异常必须转人工）。
+2. **顾客发单号，助手自动核查**
+   顾客在聊天框发来诉求（如“上周买的耳机右耳没声音，单号 `ORD2026122701`，帮我退了”）。助手不会敷衍回复，而是先查真实订单金额、签收时间、物流和历史售后记录，再对照商家上传的售后政策判断是否符合条件。
+3. **小额合规直接办，大额/异常自动拦**
+   - **符合规矩的小额订单（如 ¥89）**：直接完成退款并通知顾客，全程无需人工插手。
+   - **超额或存疑订单（如 ¥399 超出自动上限，或已超 7 天售后期）**：系统先暂停流程，不乱拍板，而是把**订单摘要 + 顾客诉求 + 命中的政策原文 + 拦截原因**整理成一张审批单推给商家，同时礼貌告知顾客已转专员加急处理。
+4. **老板一键审批，自动接着办完**
+   商家在审批台看一眼关键信息，点一下 **「同意退款」**（或驳回），系统立刻接着把退款办完并实时通知顾客，同时确保同一笔订单绝对不会被重复退款。
+5. **真正办成才算账**
+   顾客随便闲聊或中途放弃不扣商家额度；只有真正帮商家办结了一单售后，才扣减对应服务额度，后台也能清楚看到省了多少人工、拦住了多少高风险退款以及每单的实际处理成本。
+
+---
+
+## 核心业务能力
+
+| 业务模块 | 帮商家解决什么麻烦 |
+| :--- | :--- |
+| **商家政策库（有据可查）** | 上传店铺真实售后规则，回复顾客或拒退时必须对应到政策原文，避免 AI 瞎编承诺引发客诉 |
+| **底线红线拦截（防乱赔）** | 金额超限、超售后期、已退过款或遇到诱导套话时由系统硬拦截，不把打款决定权交给模型自由发挥 |
+| **人工一键审批（人机协同）** | 高风险工单自动暂停并汇总全部依据，商家只需点同意或驳回，审核通过后自动继续完成退款与通知 |
+| **退款防重与全流程留痕** | 防止网络重试或重复点击导致同一笔订单退两次钱，每一步查询、拦截与审批都留有记录备查 |
+| **按办结单数计费与成本透明** | 办结有效售后才扣额度，清晰统计自动解决率、风险拦截情况与单笔处理成本 |
+
+---
+
+## 项目进度
+
+当前仓库已完成底层服务基础建设（账号认证、文档知识库检索、实时对话通道、额度钱包与用量统计），正在按以下三阶段完成向「AI 售后与退款处理」新业务的全面落地：
+
+- [ ] **Phase 1（核心闭环）**：订单与售后工单流转、硬风控拦截网关、人工审批暂停与恢复、退款防重与审计记录
+- [ ] **Phase 2（政策与双端工作台）**：商家售后政策上传与条款出处展示、顾客售后对话窗、商家订单与审批工作台
+- [ ] **Phase 3（计费与防翻车验证）**：按工单办结扣费与成本统计页、正常/超额/诱导越权等对抗场景自动化验证集
+
+---
 
 ## 快速开始
 
-准备好 Docker Compose 和 DashScope API Key。完整容器模式会构建前后端镜像，并启动 MySQL、Redis、Milvus、etcd 和 MinIO。
+> 说明：以下为当前仓库底层前后端环境的启动与验证方式，业务功能正按上方阶段持续切换完善。
 
 ### 1. 配置本地环境
 
-从仓库根目录进入后端目录。首次运行时复制 [环境变量模板](MirrorAgent-java/.env.example)，已有 `.env` 时保留原文件。
+进入后端目录，首次运行时复制 [环境变量模板](MirrorAgent-java/.env.example)：
 
 ```sh
 cd MirrorAgent-java
 cp .env.example .env
 ```
 
-在 `MirrorAgent-java/.env` 中填入自己的 `DASHSCOPE_API_KEY`，并将 `JWT_SECRET` 换成至少 32 字节的随机密钥，可用 `openssl rand -hex 32` 生成。请勿提交真实凭据。
+在 `MirrorAgent-java/.env` 中填入 `DASHSCOPE_API_KEY`，并将 `JWT_SECRET` 替换为至少 32 字节的随机密钥（例如通过 `openssl rand -hex 32` 生成）。请勿提交真实凭据。
 
 ### 2. 启动服务
-
-在同一目录执行以下命令。
 
 ```sh
 docker compose --profile app up -d --build --wait
 ```
 
-打开 [本地工作台](http://localhost:5173) 注册并登录。后端的 [存活检查](http://localhost:9090/health) 应返回 `ok`，[健康检查](http://localhost:9090/actuator/health) 包含数据库和 Redis 状态。
-
-查看启动日志用 `docker compose --profile app logs -f backend frontend`。停止服务用 `docker compose --profile app down`。
+启动后访问 [本地工作台](http://localhost:5173)，后端健康状态可通过 [存活检查](http://localhost:9090/health) 查看。
 
 <details>
-<summary>开发模式 · 用本机 JDK 21、Maven 3.9+ 和 Node.js 20.19.0 分别启动前后端</summary>
+<summary>开发模式 · 本机分别启动后端（JDK 21 / Maven 3.9+）与前端（Node.js 20+）</summary>
 
-完成第 1 步后，跳过完整容器启动命令。在第一个终端的 `MirrorAgent-java` 目录运行以下命令。
+在第一个终端启动基础依赖与后端：
 
 ```sh
+cd MirrorAgent-java
 docker compose up -d --wait
 mvn spring-boot:run
 ```
 
-在第二个终端从仓库根目录启动前端。
+在第二个终端启动前端：
 
 ```sh
 cd MirrorAgent-web
@@ -67,81 +106,18 @@ npm ci
 npm run dev
 ```
 
-[Vite](MirrorAgent-web/vite.config.ts) 会将 `/api` 和 `/ws` 代理到本机 9090 端口。访问 `http://localhost:5173` 即可。
+访问 `http://localhost:5173` 即可。
 
 </details>
 
-## 试一场面试
-
-进入 **模拟面试 → 开始面试**，把下面两段示例分别粘贴到 JD 和简历输入框。体验流程无需上传题库，调用模型可能产生费用，建议先用脱敏材料。
-
-| 输入 | 可直接粘贴的示例 |
-| --- | --- |
-| 岗位描述 | Java 后端工程师，负责电商商品服务。熟悉 Spring Boot、MySQL 和 Redis，能分析缓存一致性问题，有高并发系统设计经验。 |
-| 简历 | 我负责商品详情接口，用 Redis 缓存热门商品，更新商品时先写 MySQL 再删除缓存。大促压测时遇到热点商品同时失效，后来加入了互斥锁和随机过期时间。 |
-
-1. 选 **开始面试**，回答第一题，查看分数和反馈。如有追问，可以补充刚才遗漏的细节。
-2. 如果只想验证流程，等第一道主问题完成后点 **终止面试**，系统会根据已有作答生成报告。首题作答前终止则没有报告。
-3. 在 **历史会话** 回看报告和复习计划，在 **学习统计** 查看薄弱点变化，在 **今日复习** 给到期的知识点打分，系统据此安排下一次复习。
-
-只想检查简历时，填写材料后选 **仅生成匹配报告**。这一步不会启动面试，之后正式面试需重新填写材料。
-
-想练自己的题，可以在开始前点 **上传题库**，选择 PDF、DOCX、TXT 或 Markdown，等待导入成功。仓库提供了 [Redis 示例](MirrorAgent-java/data/questions/redis_interview/redis_interview.md) 和 [其他主题题库](MirrorAgent-java/data/questions)。也可以直接在对话框练习快速测验、概念精讲、项目亮点提炼和技术对比。
-
-## 系统架构
-
-浏览器通过 REST 查询历史记录、画像和复习任务，通过 WebSocket 提交材料和答案、接收问题与评分。Spring Boot 在同一进程内运行面试编排和题库检索，每场面试有独立的答题队列。
-
-![系统架构：React 通过 REST 与 WebSocket 连接 Spring Boot，后端使用 MySQL、Redis、Milvus 和 DashScope](docs/assets/system-architecture.svg)
-
-| 想了解什么 | 从这里读代码 |
-| --- | --- |
-| 前端如何发起面试、展示反馈 | [ChatWindow.tsx](MirrorAgent-web/src/components/ChatWindow.tsx) · [WebSocket 客户端](MirrorAgent-web/src/api/ws.ts) |
-| WebSocket 消息如何进入面试图 | [WebSocketHandler](MirrorAgent-java/src/main/java/com/mirror/agent/handler/WebSocketHandler.java) · [Orchestrator](MirrorAgent-java/src/main/java/com/mirror/agent/graph/Orchestrator.java) |
-| 题库如何召回，难度如何变化 | [检索与重排](MirrorAgent-java/src/main/java/com/mirror/agent/rag) · [StageScheduler](MirrorAgent-java/src/main/java/com/mirror/agent/graph/StageScheduler.java) |
-| 薄弱点和复习日期如何更新 | [LongTermMemory](MirrorAgent-java/src/main/java/com/mirror/agent/memory/LongTermMemory.java) · [Sm2Scheduler](MirrorAgent-java/src/main/java/com/mirror/agent/review/Sm2Scheduler.java) |
-
-[架构详解](docs/ARCHITECTURE.md) 进一步说明消息时序、出题分支、得分阈值和存储边界。
-
-## 配置与部署
-
-| 常用配置 | 应用默认值 | 作用 |
-| --- | --- | --- |
-| `LLM_MODEL` | `qwen-plus` | 岗位分析、出题、评分和报告生成 |
-| `EMBEDDING_MODEL` | `text-embedding-v3` | 题目与查询向量化 |
-| `RERANKER_TYPE` | `cross-encoder` | 候选题重排，也支持 `llm` 和 `none` |
-| `RERANK_MODEL` | `gte-rerank-v2` | 专用重排模型 |
-| `DAILY_INTERVIEW_LIMIT` | `5` | 每账号每日免费场次，`0` 表示不限 |
-| `LLM_INPUT_PRICE_PER_MILLION` / `LLM_OUTPUT_PRICE_PER_MILLION` | `0` | 每百万输入、输出 Token 单价。未配置时预估费用为零 |
-
-[应用配置](MirrorAgent-java/src/main/resources/application.yml) 列出了上传限制、来源白名单、并发、额度和计费选项。容器模式下，检查 [Compose 中 backend 的 environment](MirrorAgent-java/docker-compose.yml) 是否传入了要调整的变量。
-
-本地 Compose 会暴露基础设施端口。公网部署请使用 [生产配置](MirrorAgent-java/docker-compose.prod.yml) 和 [部署指南](docs/DEPLOYMENT.md)，替换示例凭据，限制允许访问的来源，并保持模拟支付关闭。
-
-## 开发验证
-
-从仓库根目录执行。前端需先在 `MirrorAgent-web` 目录完成 `npm ci`。
+### 3. 运行测试与构建检查
 
 ```sh
 cd MirrorAgent-java
 mvn test
+
 cd ../MirrorAgent-web
 npm test
 npm run lint
 npm run build
 ```
-
-[CI 工作流](.github/workflows/ci.yml) 还会校验 Compose 配置并构建前后端镜像。[离线检索评测](docs/benchmarks/rag-eval.md) 记录了 50 条样本的实验配置和召回指标，适合用来比较检索策略。
-
-<details>
-<summary>在本地重跑 RAG 评测</summary>
-
-在 `MirrorAgent-java` 目录运行，需先配置模型并启动基础设施。准备步骤会清空 `eval_user` 的旧向量数据并重建索引。下面的命令将新清单、样本和报告写到 `target` 下，保留仓库自带的评测文件。
-
-```sh
-mvn spring-boot:run "-Dspring-boot.run.arguments=eval --prepare --manifest target/eval/manifest.json"
-mvn spring-boot:run "-Dspring-boot.run.arguments=eval --gen-dataset --manifest target/eval/manifest.json --dataset target/eval/dataset.json"
-mvn spring-boot:run "-Dspring-boot.run.arguments=eval --execute --manifest target/eval/manifest.json --dataset target/eval/dataset.json --out target/eval/reports"
-```
-
-</details>
