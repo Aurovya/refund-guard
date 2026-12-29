@@ -38,7 +38,7 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(request -> {
                 CorsConfiguration config = new CorsConfiguration();
                 config.setAllowedOrigins(appConfig.getSecurity().getCorsAllowedOrigins());
-                config.setAllowedMethods(List.of("GET", "POST", "OPTIONS"));
+                config.setAllowedMethods(List.of("GET", "POST", "PUT", "OPTIONS"));
                 config.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Admin-Token"));
                 config.setMaxAge(3600L);
                 return config;
