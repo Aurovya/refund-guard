@@ -137,8 +137,11 @@ public class IdempotentRefundExecutor {
 
         int effectiveAmount = refundAmountFen > 0 ? refundAmountFen : currentTicket.approvedAmountFen();
         if (effectiveAmount <= 0 || effectiveAmount > lockedOrder.refundableAmountFen()) {
-            // 若另一并发事务刚刚完成了同一工单退款，回查幂等键返回既有流水
+            // 若另一并发事务刚刚完成了同一工单退款，等待其流水落库后幂等返回
             RefundRecord raceWinner = refundStore.findByIdempotencyKey(idempotencyKey);
+            if (raceWinner == null) {
+                raceWinner = waitForConcurrentResult(idempotencyKey);
+            }
             if (raceWinner != null) {
                 return raceWinner;
             }
@@ -167,6 +170,9 @@ public class IdempotentRefundExecutor {
         );
         if (!casWon) {
             RefundRecord raceWinner = refundStore.findByIdempotencyKey(idempotencyKey);
+            if (raceWinner == null) {
+                raceWinner = waitForConcurrentResult(idempotencyKey);
+            }
             if (raceWinner != null) {
                 return raceWinner;
             }

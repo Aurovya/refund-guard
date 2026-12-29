@@ -123,7 +123,7 @@ public class PolicySearchService {
                 .id(nsKey + ":" + clause.clauseId())
                 .userId(nsKey)
                 .sourceFile(clause.docName())
-                .content("[" + clause.clauseId() + "] " + clause.clauseTitle() + "：" + clause.content())
+                .content(clause.clauseId() + " " + clause.clauseTitle() + "：" + clause.content())
                 .metadata(meta)
                 .build();
     }

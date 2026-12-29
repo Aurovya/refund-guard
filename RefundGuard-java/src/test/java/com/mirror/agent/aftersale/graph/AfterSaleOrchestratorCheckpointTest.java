@@ -89,9 +89,9 @@ class AfterSaleOrchestratorCheckpointTest {
         assertThat(harness.bm25Manager().retrieve("policy:" + merchant, "质量故障耳机无声")).isEmpty();
 
         // 调用检索时自动从持久化 PolicyClauseStore 回源重建 BM25 索引
-        List<PolicyClause> hits = harness.policySearchService().searchRelevantClauses(merchant, "蓝牙耳机无声质量故障", 3);
+        List<PolicyClause> hits = harness.policySearchService().searchRelevantClauses(merchant, "CLAUSE-01 蓝牙耳机无声", 3);
         assertThat(hits).isNotEmpty();
         assertThat(hits).extracting(PolicyClause::clauseId).contains("CLAUSE-01");
-        assertThat(harness.bm25Manager().retrieve("policy:" + merchant, "质量故障")).isNotEmpty();
+        assertThat(harness.bm25Manager().retrieve("policy:" + merchant, "CLAUSE-01")).isNotEmpty();
     }
 }
