@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *       these are meant for the online vector+rerank eval and are reported, not gated.</li>
  * </ul>
  *
- * <p>Run from the MirrorAgent-java module root (mvn test default working dir).
+ * <p>Run from the RefundGuard-java module root (mvn test default working dir).
  */
 class OfflineBm25BaselineTest {
 
@@ -54,9 +54,9 @@ class OfflineBm25BaselineTest {
         Path manifestPath = DATA_DIR.resolve("manifest.json");
         Path datasetPath = DATA_DIR.resolve("dataset_v1.json");
         assertTrue(Files.exists(manifestPath),
-                "data/eval/manifest.json not found; run mvn test from MirrorAgent-java module root");
+                "data/eval/manifest.json not found; run mvn test from RefundGuard-java module root");
         assertTrue(Files.exists(datasetPath),
-                "data/eval/dataset_v1.json not found; run mvn test from MirrorAgent-java module root");
+                "data/eval/dataset_v1.json not found; run mvn test from RefundGuard-java module root");
 
         ObjectMapper mapper = new ObjectMapper();
         ManifestEntry[] entries = mapper.readValue(manifestPath.toFile(), ManifestEntry[].class);

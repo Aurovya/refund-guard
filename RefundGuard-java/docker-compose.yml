@@ -95,7 +95,7 @@ services:
     profiles: ["app"]
     build:
       context: .
-    container_name: mirror-agent-backend
+    container_name: refund-guard-backend
     restart: unless-stopped
     depends_on:
       mysql:
@@ -136,8 +136,8 @@ services:
   frontend:
     profiles: ["app"]
     build:
-      context: ../MirrorAgent-web
-    container_name: mirror-agent-frontend
+      context: ../RefundGuard-web
+    container_name: refund-guard-frontend
     restart: unless-stopped
     depends_on:
       backend:

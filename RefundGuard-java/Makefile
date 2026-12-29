@@ -1,7 +1,7 @@
 .PHONY: run build test package infra-up infra-down infra-status infra-logs app-up app-down app-logs clean docker-build docker-run frontend-install frontend-test frontend-lint frontend-build
 
 COMPOSE = docker compose -f docker-compose.yml
-FRONTEND_DIR = ../MirrorAgent-web
+FRONTEND_DIR = ../RefundGuard-web
 
 run:
 	mvn spring-boot:run
@@ -37,10 +37,10 @@ app-logs:
 	$(COMPOSE) --profile app logs -f backend frontend
 
 docker-build:
-	docker build -t mirror-agent-java .
+	docker build -t refund-guard-java .
 
 docker-run:
-	docker run --rm -p 9090:9090 --env-file .env mirror-agent-java
+	docker run --rm -p 9090:9090 --env-file .env refund-guard-java
 
 frontend-install:
 	cd $(FRONTEND_DIR) && npm ci

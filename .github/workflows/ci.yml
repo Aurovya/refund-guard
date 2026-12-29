@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: MirrorAgent-java
+        working-directory: RefundGuard-java
     steps:
       - uses: actions/checkout@v5
       - name: Set up JDK 21
@@ -38,15 +38,15 @@ jobs:
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: MirrorAgent-web
+        working-directory: RefundGuard-web
     steps:
       - uses: actions/checkout@v5
       - name: Set up Node.js 20.19
         uses: actions/setup-node@v5
         with:
-          node-version-file: MirrorAgent-web/.nvmrc
+          node-version-file: RefundGuard-web/.nvmrc
           cache: npm
-          cache-dependency-path: MirrorAgent-web/package-lock.json
+          cache-dependency-path: RefundGuard-web/package-lock.json
       - name: Install dependencies
         run: npm ci
       - name: Test
@@ -63,9 +63,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Validate infrastructure Compose
-        run: docker compose -f MirrorAgent-java/docker-compose.yml config --quiet
+        run: docker compose -f RefundGuard-java/docker-compose.yml config --quiet
       - name: Validate production Compose
-        run: docker compose --env-file MirrorAgent-java/.env.production.example -f MirrorAgent-java/docker-compose.prod.yml --profile app config --quiet
+        run: docker compose --env-file RefundGuard-java/.env.production.example -f RefundGuard-java/docker-compose.prod.yml --profile app config --quiet
 
   container-images:
     name: ${{ matrix.name }} Docker image
@@ -75,9 +75,9 @@ jobs:
       matrix:
         include:
           - name: backend
-            context: MirrorAgent-java
+            context: RefundGuard-java
           - name: frontend
-            context: MirrorAgent-web
+            context: RefundGuard-web
     steps:
       - uses: actions/checkout@v5
       - name: Set up Docker Buildx
@@ -87,6 +87,6 @@ jobs:
         with:
           context: ${{ matrix.context }}
           push: false
-          tags: mirror-agent-${{ matrix.name }}:test
+          tags: refund-guard-${{ matrix.name }}:test
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}

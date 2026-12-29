@@ -1,4 +1,4 @@
-name: mirror-agent-prod
+name: refund-guard-prod
 
 services:
   etcd:
@@ -102,8 +102,8 @@ services:
     profiles: ["app"]
     build:
       context: .
-    image: mirror-agent-backend:prod
-    container_name: mirror-agent-backend
+    image: refund-guard-backend:prod
+    container_name: refund-guard-backend
     restart: unless-stopped
     depends_on:
       mysql:
@@ -161,9 +161,9 @@ services:
   frontend:
     profiles: ["app"]
     build:
-      context: ../MirrorAgent-web
-    image: mirror-agent-frontend:prod
-    container_name: mirror-agent-frontend
+      context: ../RefundGuard-web
+    image: refund-guard-frontend:prod
+    container_name: refund-guard-frontend
     restart: unless-stopped
     depends_on:
       backend:

@@ -12,10 +12,10 @@
     </parent>
 
     <groupId>com.mirror</groupId>
-    <artifactId>mirror-agent</artifactId>
+    <artifactId>refund-guard</artifactId>
     <version>1.0.0</version>
-    <name>mirror-agent-java</name>
-    <description>MirrorAgent - AI Mock Interview System (Spring AI Alibaba)</description>
+    <name>refund-guard-java</name>
+    <description>RefundGuard - Controllable AI After-Sale &amp; Refund Platform (Spring AI Alibaba)</description>
 
     <properties>
         <java.version>21</java.version>

@@ -4,9 +4,9 @@
 
 ## 验证方式
 
-- [ ] `cd MirrorAgent-java && mvn -B -ntp test`
-- [ ] `cd MirrorAgent-web && npm run lint && npm run build`
-- [ ] `docker compose -f MirrorAgent-java/docker-compose.yml config --quiet`
+- [ ] `cd RefundGuard-java && mvn -B -ntp test`
+- [ ] `cd RefundGuard-web && npm run lint && npm run build`
+- [ ] `docker compose -f RefundGuard-java/docker-compose.yml config --quiet`
 - [ ] 相关 REST / WebSocket / Agent 流程已手动验证
 
 ## 影响面与风险

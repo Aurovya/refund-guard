@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="docs/assets/mirror-agent-icon.svg" width="88" alt="MirrorAgent" />
-  <h1>MirrorAgent · 可控型 AI 售后与退款处理平台</h1>
-  <p><strong>面向中小独立站与在线商城的 AI 售后助手：能真办事、守规矩、防乱赔。</strong></p>
+  <img src="docs/assets/mirror-agent-icon.svg" width="88" alt="RefundGuard" />
+  <h1>RefundGuard · 可控型 AI 售后与退款处理平台</h1>
+  <p><strong>面向中小独立站与在线商城的 AI 售后风控与退款助手：能真办事、守规矩、防乱赔。</strong></p>
   <p>自动查订单、核政策、办小额合规退款；遇大额或异常自动拦截转人工一键审批。</p>
   <p>
     <a href="#解决什么问题">解决什么问题</a> ·
@@ -20,7 +20,7 @@
 2. **全靠真人客服太贵、忙不过来**：夜间、周末和大促期间回复一慢，差评和投诉立刻上来。
 3. **直接让普通 AI 随便退款，老板根本不敢**：大模型容易记错或瞎编店铺规矩，甚至可能被顾客忽悠两句就退掉大额订单，出一次错就是真金白银的损失。
 
-**MirrorAgent** 要解决的正是这件事：**让 AI 接手 70%–80% 重复琐碎的查单和标准售后，同时把钱袋子和底线牢牢锁在商家自己的规矩里。**
+**RefundGuard** 要解决的正是这件事：**让 AI 接手 70%–80% 重复琐碎的查单和标准售后，同时把钱袋子和底线牢牢锁在商家自己的规矩里。**
 
 ---
 
@@ -70,14 +70,14 @@
 
 ### 1. 配置本地环境
 
-进入后端目录，首次运行时复制 [环境变量模板](MirrorAgent-java/.env.example)：
+进入后端目录，首次运行时复制 [环境变量模板](RefundGuard-java/.env.example)：
 
 ```sh
-cd MirrorAgent-java
+cd RefundGuard-java
 cp .env.example .env
 ```
 
-在 `MirrorAgent-java/.env` 中填入 `DASHSCOPE_API_KEY`，并将 `JWT_SECRET` 替换为至少 32 字节的随机密钥（例如通过 `openssl rand -hex 32` 生成）。请勿提交真实凭据。
+在 `RefundGuard-java/.env` 中填入 `DASHSCOPE_API_KEY`，并将 `JWT_SECRET` 替换为至少 32 字节的随机密钥（例如通过 `openssl rand -hex 32` 生成）。请勿提交真实凭据。
 
 ### 2. 启动服务
 
@@ -93,7 +93,7 @@ docker compose --profile app up -d --build --wait
 在第一个终端启动基础依赖与后端：
 
 ```sh
-cd MirrorAgent-java
+cd RefundGuard-java
 docker compose up -d --wait
 mvn spring-boot:run
 ```
@@ -101,7 +101,7 @@ mvn spring-boot:run
 在第二个终端启动前端：
 
 ```sh
-cd MirrorAgent-web
+cd RefundGuard-web
 npm ci
 npm run dev
 ```
@@ -113,10 +113,10 @@ npm run dev
 ### 3. 运行测试与构建检查
 
 ```sh
-cd MirrorAgent-java
+cd RefundGuard-java
 mvn test
 
-cd ../MirrorAgent-web
+cd ../RefundGuard-web
 npm test
 npm run lint
 npm run build
